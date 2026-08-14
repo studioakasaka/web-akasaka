@@ -301,6 +301,10 @@ body {
 .open-btn{
   top:68%;                 /* 少し下に */
 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   min-width:140px;         /* タップしやすい */
   min-height:46px;
 
