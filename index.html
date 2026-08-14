@@ -52,7 +52,33 @@
 
   <div class="carousel-container">
     <div class="carousel" id="carousel">
-      <div class="center-point"></div>
+      <div class="pyramid" aria-hidden="true">
+        <div class="pyramid-group g0"><div class="pyramid-face">
+          <svg class="pyramid-edge" viewBox="0 0 115.2 103.9" preserveAspectRatio="none">
+            <polygon class="pyramid-edge-glow" points="57.6,2 2,102 113.2,102"/>
+            <polygon class="pyramid-edge-line" points="57.6,2 2,102 113.2,102"/>
+          </svg>
+        </div></div>
+        <div class="pyramid-group g1"><div class="pyramid-face">
+          <svg class="pyramid-edge" viewBox="0 0 115.2 103.9" preserveAspectRatio="none">
+            <polygon class="pyramid-edge-glow" points="57.6,2 2,102 113.2,102"/>
+            <polygon class="pyramid-edge-line" points="57.6,2 2,102 113.2,102"/>
+          </svg>
+        </div></div>
+        <div class="pyramid-group g2"><div class="pyramid-face">
+          <svg class="pyramid-edge" viewBox="0 0 115.2 103.9" preserveAspectRatio="none">
+            <polygon class="pyramid-edge-glow" points="57.6,2 2,102 113.2,102"/>
+            <polygon class="pyramid-edge-line" points="57.6,2 2,102 113.2,102"/>
+          </svg>
+        </div></div>
+        <div class="pyramid-group g3"><div class="pyramid-face">
+          <svg class="pyramid-edge" viewBox="0 0 115.2 103.9" preserveAspectRatio="none">
+            <polygon class="pyramid-edge-glow" points="57.6,2 2,102 113.2,102"/>
+            <polygon class="pyramid-edge-line" points="57.6,2 2,102 113.2,102"/>
+          </svg>
+        </div></div>
+        <div class="pyramid-base"></div>
+      </div>
       <div class="center-logo" aria-hidden="true">Jewelry Studio AKASAKA</div>
       <!-- ここで各ページ名＆リンク先を統一 -->
       <a href="./pages/art.html"      class="carousel-item" id="item1">Art</a>
@@ -75,6 +101,28 @@
   <script src="./js/secret-config.js"></script>
   <script src="./js/script.js"></script>
 
-  
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+    <span class="scroll-hint__arrow">↕</span>
+    <span class="scroll-hint__text">SCROLL</span>
+  </div>
+
+  <script>
+    (() => {
+      const scrollHint = document.getElementById('scrollHint');
+      if (!scrollHint) return;
+
+      const hideScrollHint = () => {
+        if (window.scrollY > 5) {
+          scrollHint.classList.add('is-hidden');
+          window.removeEventListener('scroll', hideScrollHint);
+        }
+      };
+
+      window.addEventListener('scroll', hideScrollHint, { passive: true });
+    })();
+  </script>
+
 </body>
 </html>
