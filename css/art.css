@@ -298,7 +298,7 @@ body {
 
 @media (max-width:768px){
 
-.open-btn{
+.art-menu .open-btn{
   top:68%;                 /* 少し下に */
 
   display: inline-flex;
@@ -311,7 +311,9 @@ body {
   padding:14px 32px;
 
   font-size:1rem;
+  line-height: normal;
   letter-spacing:0.32em;
+  text-indent:0;
 
   border:1px solid rgba(255,255,255,0.75);
 }
