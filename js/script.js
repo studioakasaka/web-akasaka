@@ -153,33 +153,49 @@ window.addEventListener("pageshow", function () {
 
 
 
-const openDates = [
-  "2026-05-30",
-  "2026-06-27",
-  "2026-07-25",
-  "2026-08-29",
-  "2026-09-26",
-  "2026-10-24",
-  "2026-11-28",
-  "2026-12-12",
-
-
-];
-
-const today = new Date();
-
-const nextDate = openDates
-  .map(date => new Date(date))
-  .find(date => date >= today);
-
-if (nextDate) {
-  document.getElementById("next-open").textContent =
-    nextDate.toLocaleDateString("de-DE", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric"
-    });
+// ▼ 自動計算: 毎月最終土曜＋翌日曜（12月はスキップ）
+function getLastWeekdayOfMonth(year, month, targetDay) {
+  const lastDay = new Date(year, month + 1, 0);
+  const diff = (lastDay.getDay() - targetDay + 7) % 7;
+  return new Date(year, month, lastDay.getDate() - diff);
 }
+
+function getNextOpenDates() {
+  const today = new Date();
+  let year = today.getFullYear();
+  let month = today.getMonth();
+
+  while (true) {
+    if (month === 11) { // December → skip
+      month = 0;
+      year++;
+      continue;
+    }
+
+    const saturday = getLastWeekdayOfMonth(year, month, 6);
+    const sunday = new Date(year, month, saturday.getDate() + 1);
+
+    if (today > sunday) {
+      month++;
+      if (month > 11) { month = 0; year++; }
+      continue;
+    }
+
+    return { saturday, sunday };
+  }
+}
+
+function fmtDate(d) {
+  return String(d.getDate()).padStart(2,'0') + ' ' +
+         String(d.getMonth()+1).padStart(2,'0') + ' ' +
+         d.getFullYear();
+}
+
+const nextDates = getNextOpenDates();
+const satEl = document.getElementById("next-open-sat");
+const sunEl = document.getElementById("next-open-sun");
+if (satEl) satEl.textContent = fmtDate(nextDates.saturday);
+if (sunEl) sunEl.textContent = fmtDate(nextDates.sunday);
 const preload = new Image();
 preload.src = "images/archive/archive_main.webp";
 
