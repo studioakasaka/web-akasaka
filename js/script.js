@@ -73,7 +73,7 @@ window.addEventListener("scroll", () => {
   container.addEventListener('touchmove', (e) => {
     if (!isDragging) return;
     const deltaX = startY - e.touches[0].clientX; // 横の動き
-    touchRotationOffset = startOffset + deltaX * 0.3;
+    touchRotationOffset = startOffset + deltaX * 0.8;
     updateItems(window.scrollY);
   }, { passive: false });
 
@@ -92,7 +92,7 @@ window.addEventListener("scroll", () => {
   window.addEventListener('mousemove', (e) => {
     if (!isDragging) return;
     const deltaX = startY - e.clientX; // 横の動き
-    touchRotationOffset = startOffset + deltaX * 0.3;
+    touchRotationOffset = startOffset + deltaX * 0.8;
     updateItems(window.scrollY);
   });
 
@@ -251,8 +251,10 @@ preload.src = "images/archive/archive_main.webp";
 history.scrollRestoration = "manual";
 
 window.addEventListener("load", () => {
-  const maxScroll =
-    document.documentElement.scrollHeight - window.innerHeight;
-
-  window.scrollTo(0, maxScroll / 2);
+  // スマホでは自動スクロールしない（インフォパネルを最初に表示）
+  if (window.innerWidth >= 600) {
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo(0, maxScroll / 2);
+  }
 });
