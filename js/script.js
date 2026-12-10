@@ -73,7 +73,7 @@ window.addEventListener("scroll", () => {
   container.addEventListener('touchmove', (e) => {
     if (!isDragging) return;
     const deltaX = startY - e.touches[0].clientX; // 横の動き
-    touchRotationOffset = startOffset + deltaX * 0.8;
+    touchRotationOffset = startOffset - deltaX * 0.8;
     updateItems(window.scrollY);
   }, { passive: false });
 
@@ -92,7 +92,7 @@ window.addEventListener("scroll", () => {
   window.addEventListener('mousemove', (e) => {
     if (!isDragging) return;
     const deltaX = startY - e.clientX; // 横の動き
-    touchRotationOffset = startOffset + deltaX * 0.8;
+    touchRotationOffset = startOffset - deltaX * 0.8;
     updateItems(window.scrollY);
   });
 
