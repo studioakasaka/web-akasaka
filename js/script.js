@@ -16,9 +16,12 @@ const items = [
   document.getElementById("item5")
 ];
 
+// ▼ タッチ操作用のオフセット（指ドラッグ分）
+let touchRotationOffset = 0;
+
 // ▼ スクロール量から各アイテムの3D配置とアクティブ判定を決定
 function updateItems(scrollY) {
-  const angleOffset = scrollY / 5;       // スクロール量による回転角度
+  const angleOffset = scrollY / 5 + touchRotationOffset; // スクロール＋タッチ合成
   const itemCount = items.length;
   const angleStep = 360 / itemCount;     // アイテム間の等間隔角度
 
@@ -27,9 +30,9 @@ function updateItems(scrollY) {
     const rad = angle * Math.PI / 180;
 
     // 3D円周上のX/Z座標
- const radius = getCarouselRadius(); // 追加
+ const radius = getCarouselRadius();
 
-const x = radius * Math.sin(rad);   // ← 300の部分をradiusに
+const x = radius * Math.sin(rad);
 const z = radius * Math.cos(rad);
 
 
@@ -51,6 +54,52 @@ const z = radius * Math.cos(rad);
 window.addEventListener("scroll", () => {
   updateItems(window.scrollY);
 });
+
+// ▼ タッチ／マウスドラッグでカルーセルを直接回転
+(function() {
+  const container = document.querySelector('.carousel-container');
+  if (!container) return;
+
+  let startY = 0;
+  let startOffset = 0;
+  let isDragging = false;
+
+  container.addEventListener('touchstart', (e) => {
+    startY = e.touches[0].clientX; // X座標で横スクロール
+    startOffset = touchRotationOffset;
+    isDragging = true;
+  }, { passive: true });
+
+  container.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const deltaX = startY - e.touches[0].clientX; // 横の動き
+    touchRotationOffset = startOffset + deltaX * 0.3;
+    updateItems(window.scrollY);
+  }, { passive: false });
+
+  container.addEventListener('touchend', () => {
+    isDragging = false;
+  }, { passive: true });
+
+  // PCマウスドラッグも横対応
+  container.addEventListener('mousedown', (e) => {
+    startY = e.clientX; // X座標
+    startOffset = touchRotationOffset;
+    isDragging = true;
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const deltaX = startY - e.clientX; // 横の動き
+    touchRotationOffset = startOffset + deltaX * 0.3;
+    updateItems(window.scrollY);
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+})();
 
 // ▼ 初期表示（リロード直後も反映）
 updateItems(window.scrollY);
