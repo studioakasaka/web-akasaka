@@ -64,25 +64,25 @@ window.addEventListener("scroll", () => {
   let startOffset = 0;
   let isDragging = false;
 
-  container.addEventListener('touchstart', (e) => {
+  window.addEventListener('touchstart', (e) => {
     startY = e.touches[0].clientX; // X座標で横スクロール
     startOffset = touchRotationOffset;
     isDragging = true;
   }, { passive: true });
 
-  container.addEventListener('touchmove', (e) => {
+  window.addEventListener('touchmove', (e) => {
     if (!isDragging) return;
     const deltaX = startY - e.touches[0].clientX; // 横の動き
     touchRotationOffset = startOffset - deltaX * 0.8;
     updateItems(window.scrollY);
   }, { passive: false });
 
-  container.addEventListener('touchend', () => {
+  window.addEventListener('touchend', () => {
     isDragging = false;
   }, { passive: true });
 
-  // PCマウスドラッグも横対応
-  container.addEventListener('mousedown', (e) => {
+  // PCマウスドラッグも画面全体で反応
+  window.addEventListener('mousedown', (e) => {
     startY = e.clientX; // X座標
     startOffset = touchRotationOffset;
     isDragging = true;
