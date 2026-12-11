@@ -240,11 +240,7 @@ function fmtDate(d) {
          d.getFullYear();
 }
 
-const nextDates = getNextOpenDates();
-const satEl = document.getElementById("next-open-sat");
-const sunEl = document.getElementById("next-open-sun");
-if (satEl) satEl.textContent = fmtDate(nextDates.saturday);
-if (sunEl) sunEl.textContent = fmtDate(nextDates.sunday);
+// 日付は index.html に直接記述（2月は 06 と 27）
 const preload = new Image();
 preload.src = "images/archive/archive_main.webp";
 
